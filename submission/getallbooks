@@ -1,14 +1,7 @@
-$ curl -i http://localhost:5000/
+Command:
+curl -s http://localhost:5000/
 
-HTTP/1.1 200 OK
-X-Powered-By: Express
-Content-Type: text/html; charset=utf-8
-Content-Length: 1155
-ETag: W/"483-6oTdTdKnqV79leayz1Ea8uKtPvE"
-Date: Sun, 06 Dec 2026 18:27:01 GMT
-Connection: keep-alive
-Keep-Alive: timeout=5
-
+Output:
 {
     "1": {
         "author": "Chinua Achebe",
@@ -61,4 +54,3 @@ Keep-Alive: timeout=5
         "reviews": {}
     }
 }
-

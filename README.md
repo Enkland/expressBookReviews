@@ -86,6 +86,7 @@ multiple server processes or restarts.
 `submission/` holds the exact cURL commands and their actual output for each assignment question:
 `githubrepo`, `getallbooks`, `getbooksbyISBN`, `getbooksbyauthor`, `getbooksbytitle`, `getbookreview`,
 `register`, `login`, `reviewadded`, `deletereview`, plus `generaljs_test` and `concurrency_test`.
+`submission/ANSWERS.md` collects every answer (command + output) in one place, ready to paste.
 
 ## Files changed from the starter
 

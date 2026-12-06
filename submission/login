@@ -1,28 +1,5 @@
-$ curl -i -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d '{"username":"enko_test","password":"WrongPass999"}'
+Command:
+curl -s -c cookies.txt -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d '{"username":"enko_test","password":"SecurePass123!"}'
 
-HTTP/1.1 401 Unauthorized
-X-Powered-By: Express
-Content-Type: application/json; charset=utf-8
-Content-Length: 56
-ETag: W/"38-4eYQfppqhiL7zcZn3QwAbKwmb+0"
-Set-Cookie: connect.sid=s%3APYKOKYdgJs-5Dr5Y3w9mE-orw4zTzQSH.puWybnPnFddQIGMkaX6QWS2xmcHOGMqWB5JVdUH0wQI; Path=/; HttpOnly
-Date: Sun, 06 Dec 2026 18:27:02 GMT
-Connection: keep-alive
-Keep-Alive: timeout=5
-
-{"message":"Invalid login. Check username and password"}
-
-$ curl -i -c cookies.txt -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d '{"username":"enko_test","password":"SecurePass123!"}'
-
-HTTP/1.1 200 OK
-X-Powered-By: Express
-Content-Type: application/json; charset=utf-8
-Content-Length: 64
-ETag: W/"40-o3kHWibazikT0fREYzG1NLnSxvM"
-Set-Cookie: connect.sid=s%3AvKFTmzIz2y6lid5Uxm3Z8yXM-ebk_b10.hxhjw0YKx%2Fmmq0Ordw2QH3%2FxqWY70OMZ%2B9ar76%2FwbGk; Path=/; HttpOnly
-Date: Sun, 06 Dec 2026 18:27:02 GMT
-Connection: keep-alive
-Keep-Alive: timeout=5
-
+Output:
 {"message":"User successfully logged in","username":"enko_test"}
-
