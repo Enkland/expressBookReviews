@@ -1,0 +1,13 @@
+$ curl -i http://localhost:5000/title/Things%20Fall%20Apart
+
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 73
+ETag: W/"49-P501WqTuooqD3thCho3ZNCQbPKk"
+Date: Sun, 06 Dec 2026 18:27:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"1":{"author":"Chinua Achebe","title":"Things Fall Apart","reviews":{}}}
+

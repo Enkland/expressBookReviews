@@ -1,0 +1,26 @@
+$ curl -i -X POST http://localhost:5000/register -H "Content-Type: application/json" -d '{"username":"enko_test","password":"SecurePass123!"}'
+
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 71
+ETag: W/"47-tDNLQ/gAClQ+/ytiLQ+Q6aeS/9I"
+Date: Sun, 06 Dec 2026 18:27:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"User enko_test successfully registered. Now you can login"}
+
+$ curl -i -X POST http://localhost:5000/register -H "Content-Type: application/json" -d '{"username":"enko_test","password":"SecurePass123!"}'
+
+HTTP/1.1 409 Conflict
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 43
+ETag: W/"2b-OmwZcbIHQ5E0W0xxLIEUDJmxTZw"
+Date: Sun, 06 Dec 2026 18:27:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"User enko_test already exists"}
+

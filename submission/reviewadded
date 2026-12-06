@@ -1,0 +1,53 @@
+$ curl -i -X PUT http://localhost:5000/customer/auth/review/1 -H "Content-Type: application/json" -d '{"review":"No session cookie, should be rejected."}'
+
+HTTP/1.1 403 Forbidden
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 32
+ETag: W/"20-eEJQGzxULLbt/DJdgtllr5hd4xk"
+Set-Cookie: connect.sid=s%3A1pr7dEdtr74LEgQecpOAMuqhythjxWWB.QBgNwuQtQjO%2BHrCxoVLOaeGIm3Pszw2tOztaWPloVr8; Path=/; HttpOnly
+Date: Sun, 06 Dec 2026 18:27:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"User not logged in"}
+
+$ curl -i -b cookies.txt -X PUT http://localhost:5000/customer/auth/review/1 -H "Content-Type: application/json" -d '{"review":"An excellent book with an engaging story."}'
+
+HTTP/1.1 201 Created
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 118
+ETag: W/"76-3i2O7u208w8DKByX67eS7Onr6Xc"
+Date: Sun, 06 Dec 2026 18:27:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"Review for ISBN 1 added by enko_test","reviews":{"enko_test":"An excellent book with an engaging story."}}
+
+$ curl -i -b cookies.txt -X PUT http://localhost:5000/customer/auth/review/1 -H "Content-Type: application/json" -d '{"review":"Updated: a powerful story about tradition and change."}'
+
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 132
+ETag: W/"84-aNxWWCBxMudC2JAgXuusXaH3BMo"
+Date: Sun, 06 Dec 2026 18:27:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"Review for ISBN 1 updated by enko_test","reviews":{"enko_test":"Updated: a powerful story about tradition and change."}}
+
+$ curl -i http://localhost:5000/review/1
+
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 69
+ETag: W/"45-oTjyGsY5bW+m4r2T+yiO2/TgCbI"
+Date: Sun, 06 Dec 2026 18:27:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"enko_test":"Updated: a powerful story about tradition and change."}
+

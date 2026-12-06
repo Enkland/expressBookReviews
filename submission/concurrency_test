@@ -1,0 +1,5 @@
+$ node test/concurrency_test.js
+
+20 parallel registrations of 'race_user' -> 1 x 201, 19 x 409
+10 parallel review PUTs on ISBN 2 -> 201,201,201,201,201,201,201,201,201,201
+Reviews stored for ISBN 2: 10; all intact: true
